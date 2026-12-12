@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Casa Brasa · Cozinha do cerrado na brasa (site de demonstração)</title>
+    <meta
+      name="description"
+      content="Site de demonstração de um restaurante fictício em Brasília, com cardápio e reservas."
+    />
+    <meta name="theme-color" content="#14110f" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314110f'/%3E%3Cpath d='M16 5c4 6 8 9 8 14a8 8 0 0 1-16 0c0-3 2-5 3-6 0 3 2 4 3 4-1-4 0-8 2-12z' fill='%23e0a458'/%3E%3C/svg%3E"
+    />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="#topo">Casa Brasa</a>
+        <nav aria-label="Principal">
+          <a href="#cardapio">Cardápio</a>
+          <a href="#casa">A casa</a>
+          <a class="reserve-link" href="#reservas">Reservar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="topo" class="hero">
+        <div class="container hero-inner">
+          <p class="demo-note">Site de demonstração · restaurante fictício</p>
+          <p id="open-status" class="status" data-open="false" aria-live="polite">
+            Verificando horário…
+          </p>
+          <h1>Cozinha do cerrado,<br /><em>feita no fogo.</em></h1>
+          <p class="hero-text">
+            Ingredientes de pequenos produtores do Centro-Oeste, carnes e legumes na brasa e uma
+            carta curta, que muda com a estação.
+          </p>
+          <a class="button" href="#reservas">Reservar uma mesa</a>
+        </div>
+      </section>
+
+      <section id="cardapio" class="section">
+        <div class="container">
+          <header class="section-head">
+            <p class="overline">Cardápio</p>
+            <h2>O que sai da brasa</h2>
+          </header>
+          <div class="menu-controls">
+            <div id="menu-tabs" class="menu-tabs" role="tablist" aria-label="Seções do cardápio">
+              <button
+                id="tab-entradas"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="menu-panel"
+                data-section="entradas"
+              >
+                Entradas
+              </button>
+              <button
+                id="tab-principais"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="menu-panel"
+                tabindex="-1"
+                data-section="principais"
+              >
+                Principais
+              </button>
+              <button
+                id="tab-sobremesas"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="menu-panel"
+                tabindex="-1"
+                data-section="sobremesas"
+              >
+                Sobremesas
+              </button>
+              <button
+                id="tab-bebidas"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="menu-panel"
+                tabindex="-1"
+                data-section="bebidas"
+              >
+                Bebidas
+              </button>
+            </div>
+            <fieldset id="menu-filters" class="menu-filters">
+              <legend class="sr-only">Filtrar pratos</legend>
+              <label><input type="checkbox" value="veg" /> Vegetariano</label>
+              <label><input type="checkbox" value="sg" /> Sem glúten</label>
+            </fieldset>
+          </div>
+          <div id="menu-panel" role="tabpanel" aria-labelledby="tab-entradas">
+            <ul id="menu-list" class="menu-list"></ul>
+            <p id="menu-empty" class="muted" hidden>Nenhum prato desta seção com esses filtros.</p>
+          </div>
+          <p class="muted small">
+            Pratos sem glúten são preparados em cozinha que também usa trigo. Avise sobre alergias
+            na reserva.
+          </p>
+        </div>
+      </section>
+
+      <section id="casa" class="section section-dark">
+        <div class="container about">
+          <div>
+            <p class="overline">A casa</p>
+            <h2>Uma parrilla, doze mesas e um balcão.</h2>
+          </div>
+          <div>
+            <p>
+              A cozinha gira em torno de uma grelha a lenha de eucalipto de reflorestamento. Tudo o
+              que pode ir ao fogo vai: carnes, peixes, legumes e até a sobremesa.
+            </p>
+            <dl class="hours">
+              <div>
+                <dt>Terça a quinta</dt>
+                <dd>19h às 23h</dd>
+              </div>
+              <div>
+                <dt>Sexta</dt>
+                <dd>19h à meia-noite</dd>
+              </div>
+              <div>
+                <dt>Sábado</dt>
+                <dd>12h às 16h · 19h à meia-noite</dd>
+              </div>
+              <div>
+                <dt>Domingo</dt>
+                <dd>12h às 16h</dd>
+              </div>
+              <div>
+                <dt>Segunda</dt>
+                <dd>Fechado</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="reservas" class="section">
+        <div class="container reservation">
+          <header class="section-head">
+            <p class="overline">Reservas</p>
+            <h2>Reserve sua mesa</h2>
+            <p class="muted">
+              Reservas online para até 8 pessoas, com até 30 dias de antecedência e pelo menos duas
+              horas antes. Horários no horário de Brasília.
+            </p>
+          </header>
+          <form id="reservation-form" class="form" novalidate>
+            <div class="grid-2">
+              <div class="field">
+                <label for="res-name">Nome</label>
+                <input
+                  id="res-name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  aria-describedby="res-name-error"
+                />
+                <p id="res-name-error" class="error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="res-party">Pessoas</label>
+                <select id="res-party" required aria-describedby="res-party-error">
+                  <option value="">Escolha</option>
+                  <option>1</option>
+                  <option selected>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                  <option>7</option>
+                  <option>8</option>
+                  <option value="9">9 ou mais</option>
+                </select>
+                <p id="res-party-error" class="error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="res-email">E-mail</label>
+                <input
+                  id="res-email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  aria-describedby="res-email-error"
+                />
+                <p id="res-email-error" class="error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="res-phone">Telefone</label>
+                <input
+                  id="res-phone"
+                  type="tel"
+                  autocomplete="tel"
+                  required
+                  aria-describedby="res-phone-error"
+                />
+                <p id="res-phone-error" class="error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="res-date">Data</label>
+                <input id="res-date" type="date" required aria-describedby="res-date-error" />
+                <p id="res-date-error" class="error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="res-time">Horário</label>
+                <select id="res-time" required aria-describedby="res-time-error"></select>
+                <p id="res-time-error" class="error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="res-notes">Observações (alergias, aniversário, cadeira de bebê)</label>
+              <textarea
+                id="res-notes"
+                rows="3"
+                maxlength="300"
+                aria-describedby="res-notes-error"
+              ></textarea>
+              <p id="res-notes-error" class="error" aria-live="polite"></p>
+            </div>
+            <button class="button" type="submit">Confirmar reserva</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p class="brand">Casa Brasa</p>
+        <p>Asa Norte, Brasília, DF (endereço fictício)</p>
+        <p>© <span id="year">2026</span> · Projeto de portfólio</p>
+      </div>
+    </footer>
+
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+      <p class="overline">Reserva de demonstração</p>
+      <h2 id="confirm-title">Mesa reservada</h2>
+      <p id="confirm-text"></p>
+      <p>Código: <strong id="confirm-code" class="code"></strong></p>
+      <p class="muted small">
+        Neste site de demonstração nada foi enviado ao restaurante. O arquivo de calendário funciona
+        de verdade.
+      </p>
+      <div class="dialog-actions">
+        <a id="ics-link" class="button" href="#reservas">Adicionar ao calendário</a>
+        <button id="confirm-close" class="button button-ghost" type="button">Fechar</button>
+      </div>
+    </dialog>
+  </body>
+</html>

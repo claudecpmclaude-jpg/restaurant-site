@@ -1,0 +1,18 @@
+{
+  "name": "restaurant-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for a fictional restaurant in Brasília: menu with dietary filters, live open/closed status in Brasília time, table reservation with calendar file.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "html-validate index.html && prettier --check .",
+    "format": "prettier --write .",
+    "start": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "html-validate": "^11.28.0",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.8.0"
+  }
+}
