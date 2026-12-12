@@ -1,5 +1,7 @@
 # Casa Brasa (demo site)
 
+**Live demo:** <https://claudecpmclaude-jpg.github.io/restaurant-site/>
+
 A website for a **fictional** restaurant in Brasília, in Brazilian Portuguese,
 with an editorial, dark-and-ember look. It shows a menu, tells visitors whether
 the restaurant is open right now, and takes table reservations.
